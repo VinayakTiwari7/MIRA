@@ -12,18 +12,41 @@ All LLM calls go behind `app/llm.py` (`FakeLLM` in tests), never receiving `heig
 ## Run and Test
 Install dependencies with `pip install -e .` (or `pytest` / `fastapi` / `uvicorn` in your environment).
 Run the test suite with `pytest`.
-Run the FastAPI prototype server with `uvicorn app.main:app --reload` (auto-seeds `dashfit.db` on startup if empty) and open `http://127.0.0.1:8000/` for the built-in reviewer UI.
+Run the FastAPI prototype server with `uvicorn app.main:app --reload` (auto-seeds SQLite on startup if empty) and open `http://127.0.0.1:8000/` for the built-in reviewer UI or `http://127.0.0.1:8000/docs` for Swagger UI.
 
 ## Demo Credentials
-These tokens are static prototype credentials hardcoded in `data/seed_fake_data.py` for local testing only.
-The browser UI at `http://127.0.0.1:8000/` attaches the selected user's token automatically, while Swagger UI at `http://127.0.0.1:8000/docs` uses the **Authorize** button where reviewers enter a raw token (such as `tok_client_1`) without typing `"Bearer "`.
-
 | Token | User ID | Role | Notes |
 | :--- | :--- | :--- | :--- |
 | `tok_client_1` | `client_1` | Client | Jordan Lee (`trainer_1`); has logs, missed workout yesterday, and pending proposal `prop_1` |
 | `tok_client_2` | `client_2` | Client | Casey Kim (`trainer_1`); has no workout logs |
 | `tok_trainer_1` | `trainer_1` | Trainer | Alex Rivera; manages `client_1` and `client_2` |
 | `tok_trainer_2` | `trainer_2` | Trainer | Samira Patel; manages `client_3` and `client_4` |
+
+- **In the browser UI (`http://127.0.0.1:8000/`):** Select a user from the **Active Demo User** dropdown—the matching Bearer token is attached automatically.
+- **In Swagger UI (`http://127.0.0.1:8000/docs`):** Click **Authorize** and enter a raw token such as `tok_client_1` (without typing `Bearer `) to authenticate requests.
+- **Prototype tokens only:** These static tokens are hardcoded in `data/seed_fake_data.py` for local testing only and are not production credentials.
+
+## Demo Walkthrough
+
+### Output 1 — Tier 1 Routine Query (`Client 1`)
+Client 1 (`Jordan Lee`) asks `"What is my workout plan?"` in the browser UI and receives a `Tier 1` read response.
+![Output 1](docs/screenshots/output1.png)
+
+### Output 2 — Tier 2 Plan Change Proposal (`Client 1`)
+Client 1 (`Jordan Lee`) requests a schedule/volume change (`"Reduce leg volume tomorrow"`), routing to `Tier 2` and creating a pending `proposal_id` for trainer review rather than mutating the plan directly.
+![Output 2](docs/screenshots/output2.png)
+
+### Output 3 — Trainer Approval Queue (`Trainer 1`)
+Switching to `Trainer 1` (`Alex Rivera`) reveals the trainer approval queue (`GET /trainer/approvals`) with **Approve** and **Reject** actions for assigned clients.
+![Output 3](docs/screenshots/output3.png)
+
+### Output 4 — Tier 3 Health Gate Escalation (`Client 2`)
+Client 2 (`Casey Kim`) reports symptoms (`"I have got fever"`), triggering the pre-flight health gate to route to `Tier 3` and flag the trainer.
+![Output 4](docs/screenshots/output4.png)
+
+### Output 5 — Swagger UI Authorization (`/docs`)
+Swagger UI (`/docs`) shows protected endpoints with Bearer authentication wired via `HTTPBearer(auto_error=False)` and authorized request execution.
+![Output 5](docs/screenshots/output5.png)
 
 ## Key Assumptions
 - **Static prototype tokens:** Bearer tokens in `data/seed_fake_data.py` are hardcoded for local testing only and not production credentials.
