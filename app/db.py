@@ -19,6 +19,22 @@ def get_connection() -> sqlite3.Connection:
     return conn
 
 
+def ensure_seeded_db(seed: dict[str, Any], path: str | None = None) -> None:
+    target_path = path or _CURRENT_DB_PATH
+    set_db_path(target_path)
+    Path(target_path).parent.mkdir(parents=True, exist_ok=True)
+    conn = get_connection()
+    has_users_table = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'"
+    ).fetchone()
+    user_count = 0
+    if has_users_table:
+        user_count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+    conn.close()
+    if not has_users_table or user_count == 0:
+        init_test_db(target_path, seed)
+
+
 def init_test_db(path: str, seed: dict[str, Any]) -> None:
     set_db_path(path)
     Path(path).parent.mkdir(parents=True, exist_ok=True)

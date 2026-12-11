@@ -12,7 +12,15 @@ All LLM calls go behind `app/llm.py` (`FakeLLM` in tests), never receiving `heig
 ## Run and Test
 Install dependencies with `pip install -e .` (or `pytest` / `fastapi` / `uvicorn` in your environment).
 Run the test suite with `pytest`.
-Run the FastAPI prototype server with `uvicorn app.main:app --reload`.
+Run the FastAPI prototype server with `uvicorn app.main:app --reload` (auto-seeds `dashfit.db` on startup if empty) and open `http://127.0.0.1:8000/` for the built-in reviewer UI.
+
+## Demo Credentials
+| Token | User ID | Role | Notes |
+| :--- | :--- | :--- | :--- |
+| `tok_client_1` | `client_1` | Client | Jordan Lee (`trainer_1`); has logs, missed workout yesterday, and pending proposal `prop_1` |
+| `tok_client_2` | `client_2` | Client | Casey Kim (`trainer_1`); has no workout logs |
+| `tok_trainer_1` | `trainer_1` | Trainer | Alex Rivera; manages `client_1` and `client_2` |
+| `tok_trainer_2` | `trainer_2` | Trainer | Samira Patel; manages `client_3` and `client_4` |
 
 ## Key Assumptions
 - **Static prototype tokens:** Bearer tokens in `data/seed_fake_data.py` are hardcoded for local testing only and not production credentials.
