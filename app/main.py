@@ -1,5 +1,5 @@
 import json
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Path
 from app.approval_queue import decide_proposal, list_proposals_for_trainer
 from app.auth import get_current_user, require_trainer, verify_client_access
 from app.db import get_connection
@@ -12,7 +12,10 @@ app.state.llm = FakeLLM()
 
 
 @app.get("/clients/{client_id}/plan")
-def read_client_plan(client_id: str, user: dict = Depends(get_current_user)):
+def read_client_plan(
+    client_id: str = Path(..., examples=["client_1"]),
+    user: dict = Depends(get_current_user),
+):
     verify_client_access(user, client_id)
     conn = get_connection()
     row = conn.execute(
@@ -30,7 +33,10 @@ def read_client_plan(client_id: str, user: dict = Depends(get_current_user)):
 
 
 @app.get("/trainer/clients/{client_id}/summary")
-def read_trainer_client_summary(client_id: str, user: dict = Depends(get_current_user)):
+def read_trainer_client_summary(
+    client_id: str = Path(..., examples=["client_1"]),
+    user: dict = Depends(get_current_user),
+):
     require_trainer(user)
     verify_client_access(user, client_id)
     conn = get_connection()
