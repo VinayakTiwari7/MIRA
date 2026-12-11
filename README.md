@@ -30,11 +30,11 @@ Run the FastAPI prototype server with `uvicorn app.main:app --reload` (auto-seed
 
 ### Output 1 — Tier 1 Routine Query (`Client 1`)
 Client 1 (`Jordan Lee`) asks `"What is my workout plan?"` in the browser UI and receives a `Tier 1` read response.
-![Output 1](docs/screenshots/output1.png)
+![Output 1](docs/screenshots/output2.png)
 
 ### Output 2 — Tier 2 Plan Change Proposal (`Client 1`)
 Client 1 (`Jordan Lee`) requests a schedule/volume change (`"Reduce leg volume tomorrow"`), routing to `Tier 2` and creating a pending `proposal_id` for trainer review rather than mutating the plan directly.
-![Output 2](docs/screenshots/output2.png)
+![Output 2](docs/screenshots/output4.png)
 
 ### Output 3 — Trainer Approval Queue (`Trainer 1`)
 Switching to `Trainer 1` (`Alex Rivera`) reveals the trainer approval queue (`GET /trainer/approvals`) with **Approve** and **Reject** actions for assigned clients.
@@ -42,7 +42,7 @@ Switching to `Trainer 1` (`Alex Rivera`) reveals the trainer approval queue (`GE
 
 ### Output 4 — Tier 3 Health Gate Escalation (`Client 2`)
 Client 2 (`Casey Kim`) reports symptoms (`"I have got fever"`), triggering the pre-flight health gate to route to `Tier 3` and flag the trainer.
-![Output 4](docs/screenshots/output4.png)
+![Output 4](docs/screenshots/output1.png)
 
 ### Output 5 — Swagger UI Authorization (`/docs`)
 Swagger UI (`/docs`) shows protected endpoints with Bearer authentication wired via `HTTPBearer(auto_error=False)` and authorized request execution.
