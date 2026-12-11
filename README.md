@@ -15,6 +15,9 @@ Run the test suite with `pytest`.
 Run the FastAPI prototype server with `uvicorn app.main:app --reload` (auto-seeds `dashfit.db` on startup if empty) and open `http://127.0.0.1:8000/` for the built-in reviewer UI.
 
 ## Demo Credentials
+These tokens are static prototype credentials hardcoded in `data/seed_fake_data.py` for local testing only.
+The browser UI at `http://127.0.0.1:8000/` attaches the selected user's token automatically, while Swagger UI at `http://127.0.0.1:8000/docs` uses the **Authorize** button where reviewers enter a raw token (such as `tok_client_1`) without typing `"Bearer "`.
+
 | Token | User ID | Role | Notes |
 | :--- | :--- | :--- | :--- |
 | `tok_client_1` | `client_1` | Client | Jordan Lee (`trainer_1`); has logs, missed workout yesterday, and pending proposal `prop_1` |
